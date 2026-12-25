@@ -1,0 +1,38 @@
+# What grows where. Each line is an area, and says which plants are there: those with at least one of its tags. Models have their tags in
+# their pack. A place can be in many areas, and then their chances add up. So a tree with a total of 2 is twice as common as one with 1.
+#
+# ground: "forest", or "town" for what people planted there. If nothing fits a forest, all trees can grow there. A town just has none.
+# south, north, west and east are degrees, and low and high are meters above the sea. Areas change into each other slowly, over 1 degree and 200 m.
+#
+# ground  south north   west  east    low  high  chance  tags
+forest       30    45    -10    40      0  1500       1  mediterranean
+forest       32    40   -125  -117      0  1500       1  mediterranean
+forest      -38   -30    -74   -70      0  1500       1  mediterranean
+forest      -36   -30    114   139      0  1500       1  mediterranean
+
+forest       35    63   -180   180      0  1400     0.7  temperate
+forest      -60   -35   -180   180      0  1400     0.7  temperate
+
+# Cold is near the poles, and high up the closer it is to the equator.
+forest       54    75   -180   180      0  9000       1  cold
+forest       49    54   -180   180    400  9000       1  cold
+forest       45    49   -180   180    700  9000       1  cold
+forest       41    45   -180   180   1200  9000       2  cold
+forest       34    41   -180   180   1700  9000       2  cold
+forest       15    34   -180   180   2500  9000       2  cold
+forest      -45   -15    -80   180   2500  9000       2  cold
+forest      -60   -45   -180   180    300  9000       1  cold
+# The wet coast of the Pacific
+forest       37    61   -140  -121      0  9000       2  cold
+
+# From the Andes of Bolivia to the north of Argentina, on the side of the Amazon
+forest      -30   -13    -69   -57      0  2600     0.7  yungas
+
+# Gardens and streets where it doesn't freeze
+town        -24    24   -180   180      0  2700       1  gardens
+town         24    35   -180   180      0  1500       1  gardens
+town        -35   -24   -180   180      0  1500       1  gardens
+town         35  42.5    -10    36      0   200     0.6  gardens
+town         35    39   -124  -117      0   200     0.6  gardens
+town         35    63   -180   180      0  1400     0.5  temperate
+town        -55   -35   -180   180      0  1400     0.5  temperate
