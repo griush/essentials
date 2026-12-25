@@ -18,6 +18,7 @@ The large files need [Git LFS](https://git-lfs.com).
 | `earth/world.terrain`    | `build/terrain world`       | Copernicus, ESA WorldCover and OpenStreetMap, see the README of fsim |
 | `earth/world_colors.bin` | `build/terrain world`       | NASA's Blue Marble                                                  |
 | `earth/airports.txt`     | `build/terrain airports`    | OurAirports, public domain                                          |
+| `earth/timezones.txt`    | by hand, from `zone.tab`    | IANA time zone database, public domain                              |
 | `sky/stars.bin`          | `odin run tools/stars`      | Yale Bright Star Catalogue, 5th edition                             |
 | `sky/moon.jpg`           | downloaded                  | NASA's CGI Moon Kit                                                 |
 | `packs/ground.pack`      | `build/terrain materials`   | Poly Haven, CC0. The pack says which one each material is.          |
