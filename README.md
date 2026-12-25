@@ -21,9 +21,8 @@ The large files need [Git LFS](https://git-lfs.com).
 | `earth/timezones.txt`    | by hand, from `zone.tab`    | IANA time zone database, public domain                              |
 | `sky/stars.bin`          | `odin run tools/stars`      | Yale Bright Star Catalogue, 5th edition                             |
 | `sky/moon.jpg`           | downloaded                  | NASA's CGI Moon Kit                                                 |
-| `packs/ground.pack`      | `build/terrain materials`   | Poly Haven, CC0. The pack says which one each material is.          |
-| `packs/trees.pack`       | in the game, with F7        | Poly Haven, CC0. By Rob Tuytel and Rico Cilliers.                   |
+| `packs/default.pack`     | the ground: `build/terrain materials`. The models: in the game, with F7 | Poly Haven, and a spruce by Alter '49. All CC0, and the pack says who made each thing. |
 
-To add models to a pack, or change them, open F7 in the game while it runs from its source code: it saves the packs here too. Only glTF files work, and the originals can stay in `models/`. For a tree, the tag `tree` puts it in forests, and the others say where: they are those of `earth/plants.txt`. The trees of now are [the fir](https://polyhaven.com/a/fir_tree_01), [the pine](https://polyhaven.com/a/pine_tree_01) and [the jacaranda](https://polyhaven.com/a/jacaranda_tree).
+To add models to a pack, or change them, open F7 in the game while it runs from its source code: it saves the packs here too. Only glTF files work, and the originals can stay in `models/`. For a tree, the tag `tree` puts it in forests, and the others say where: they are those of `earth/plants.txt`. The trees are [the fir](https://polyhaven.com/a/fir_tree_01), [the pine](https://polyhaven.com/a/pine_tree_01), [the jacaranda](https://polyhaven.com/a/jacaranda_tree) and [the spruce](https://alter49movie.gumroad.com/l/proforestpack).
 
 To add a file that the game needs, also add it to the list in `build.sh` and `build.bat`.
