@@ -1,38 +1,229 @@
-# What grows where. Each line is an area, and says which plants are there: those with at least one of its tags. Models have their tags in
-# their pack. A place can be in many areas, and then their chances add up. So a tree with a total of 2 is twice as common as one with 1.
+# Vegetation zones. Each line defines an area and the tags of the species that occur there: a model is eligible if it has at least one of them. Model
+# tags are defined in their pack. Overlapping zones are additive, so a species with a total weight of 2 is twice as frequent as one with 1.
 #
-# ground: "forest", or "town" for what people planted there. If nothing fits a forest, all trees can grow there. A town just has none.
-# south, north, west and east are degrees, and low and high are meters above the sea. Areas change into each other slowly, over 1 degree and 200 m.
+# ground: "forest", or "town" for urban vegetation. Forests without an eligible species use all tree models, and towns none.
+# south, north, west and east are in degrees, and low and high in meters MSL. Zones blend over 1 degree and 200 m.
+# At most 24 zones can overlap at any location.
 #
-# ground  south north   west  east    low  high  chance  tags
-forest       30    45    -10    40      0  1500       1  mediterranean
-forest       32    40   -125  -117      0  1500       1  mediterranean
-forest      -38   -30    -74   -70      0  1500       1  mediterranean
-forest      -36   -30    114   139      0  1500       1  mediterranean
+# There are three categories of tags, and a model can have several of each:
+# - Species or genus: pine (thermophilic species) scots_pine mountain_pine lodgepole_pine fir spruce larch cedar cypress juniper
+#   redwood oak cork_oak beech birch maple aspen chestnut plane_tree poplar olive laurel
+#   palm acacia baobab burkea teak dipterocarp bamboo mangrove eucalyptus araucaria southern_beech tree_fern jacaranda cactus joshua_tree
+#   ginkgo cherry. Preferred, as it restricts the model to its natural distribution.
+# - Forest type, for species characteristic of it: rainforest cloudforest monsoon atlantic (Brazilian Atlantic Forest) cerrado caatinga chaco.
+# - Biome: mediterranean temperate cold yungas savanna miombo gardens. For models that also substitute species without a model. Once the species of a
+#   region are available, the tag should be removed from its zones.
+#
+# ground  south north   west  east    low  high  weight  tags
 
-forest       35    63   -180   180      0  1400     0.7  temperate
-forest      -60   -35   -180   180      0  1400     0.7  temperate
+# ==== Europe and the Mediterranean
+# Iberia: pine and holm oak, cork oak in the south-west, and olive in warm areas
+forest       36    43     -8     4      0  1500       1  mediterranean pine oak
+forest       36    40     -9    -5      0   800     0.7  cork_oak olive
+# Atlantic Iberia, from Porto to the Basque Country: oak, chestnut, and eucalyptus plantations
+forest       41  43.8     -9    -1      0  1100       1  temperate oak chestnut eucalyptus
+# Provence, Corsica, Sardinia and Italy, followed by Greece and the Adriatic coast
+forest       36    44      4    19      0  1300       1  mediterranean pine oak cypress olive
+forest       34    43     19    28      0  1300       1  mediterranean pine oak cypress olive
+# Turkey and Cyprus, and the relict cedar forests of the Levant
+forest       34    41     27    37      0  1500       1  mediterranean pine oak juniper olive
+forest       31    37     34    37    800  2200     0.7  cedar cypress mediterranean
+# Maghreb, and the Atlas cedar forests
+forest       31  37.5    -10    12      0  1600       1  mediterranean pine cork_oak olive
+forest       31    37     -8     8   1300  2600       1  cedar juniper mediterranean
+# France, British Isles, Low Countries, Germany and Poland: oak and beech, and pine plantations
+forest       43    58    -11    15      0   900       1  temperate oak beech maple
+forest       49    57     10    32      0   500       1  temperate scots_pine oak birch
+# Alps, Pyrenees, Carpathians and Balkan mountains: beech and fir, followed by spruce, and larch at the tree line
+forest       42  43.3     -1     3    800  1700       1  beech fir mountain_pine
+forest       44    48      5    16    600  1500       1  beech fir spruce
+forest       44    48      5    16   1400  2300       1  cold larch spruce
+forest       45    50     17    27    500  1600       1  beech spruce fir
+forest       41    46     15    26    700  1700       1  temperate beech oak fir
+# Scandinavia, Finland and the Baltic
+forest       55    63      4    31      0   700       1  temperate scots_pine birch spruce
+# East European Plain, from Ukraine to the Urals
+forest       47    57     28    60      0   500     0.7  temperate oak birch scots_pine
+# Caucasus, and the humid southern coasts of the Black Sea and the Caspian Sea
+forest       40    44     36    49      0  1800       1  temperate beech chestnut fir
+forest       36    38     49    55      0  2000       1  temperate beech oak
+# Canary Islands: Canary pine at high elevations, and laurel forest in the cloud belt of the northern slopes. The latter also on Madeira.
+forest       27    30    -19   -13    300  2300       1  mediterranean pine
+forest       27    34    -19   -13    400  1300     0.4  laurel juniper
+forest       32    34    -18   -16      0  1700       1  mediterranean laurel pine
 
-# Cold is near the poles, and high up the closer it is to the equator.
-forest       54    75   -180   180      0  9000       1  cold
-forest       49    54   -180   180    400  9000       1  cold
-forest       45    49   -180   180    700  9000       1  cold
-forest       41    45   -180   180   1200  9000       2  cold
-forest       34    41   -180   180   1700  9000       2  cold
-forest       15    34   -180   180   2500  9000       2  cold
-forest      -45   -15    -80   180   2500  9000       2  cold
-forest      -60   -45   -180   180    300  9000       1  cold
-# The wet coast of the Pacific
-forest       37    61   -140  -121      0  9000       2  cold
+# ==== Boreal and subalpine forests. The lower limit rises towards the equator.
+forest       58    72      4    60      0  9000       1  cold spruce scots_pine birch
+forest       54    72     60   105      0  9000       1  cold spruce larch birch
+# Eastern Siberia: larch taiga on permafrost
+forest       52    73    105   170      0  9000       1  cold larch
+forest       54    70   -168  -130      0  9000       1  cold spruce birch aspen
+forest       50    68   -130   -95      0  9000       1  cold spruce lodgepole_pine aspen
+forest       46    60    -96   -53      0  9000       1  cold spruce fir birch
+forest       49    54   -180   180    400  9000       1  cold spruce
+forest       45    49   -180   180    700  9000       1  cold spruce fir
+forest       41    45   -180   180   1200  9000       2  cold fir mountain_pine
+forest       34    41   -180   180   1700  9000       2  cold fir
+forest       15    34   -180   180   2500  9000       2  cold fir juniper
 
-# From the Andes of Bolivia to the north of Argentina, on the side of the Amazon
-forest      -30   -13    -69   -57      0  2600     0.7  yungas
+# ==== North America
+# Pacific Northwest: spruce and fir from Alaska to Oregon, and coast redwood in the fog belt of California
+forest       42    61   -140  -121      0  9000       2  cold spruce fir cedar
+forest       36    42   -125  -122      0   900       1  redwood cold
+# California: oak woodland, and the conifer forests of the Sierra Nevada
+forest       32    40   -123  -117      0  1300       1  mediterranean oak pine
+forest       35    41   -122  -118   1000  2400       1  pine fir redwood cedar
+# Rocky Mountains: dry pine forests with aspen, and pinyon-juniper woodland on the Colorado Plateau
+forest       39    51   -121  -104    600  2300       1  temperate pine aspen
+forest       33    40   -115  -104   1500  2700       1  temperate pine juniper aspen
+forest       32    37   -118  -113    500  1800     0.5  joshua_tree juniper
+forest       27    34   -115  -108      0  1200     0.5  cactus acacia mediterranean
+# Great Lakes and New England: maple and birch. Further south, oak forests in the Appalachians and the Midwest
+forest       42    49    -97   -64      0  1000       1  temperate maple birch pine
+forest       35    43    -96   -72      0  1300       1  temperate oak maple beech
+# South-eastern coastal plain: pine forests, live oak and bald cypress along the Gulf Coast, and palms in Florida
+forest       29    37    -96   -75      0   500       1  temperate pine oak
+forest       28    32    -96   -80      0   100     0.7  cypress oak
+forest       24    29    -83   -80      0   100       1  palm mangrove pine temperate
+# Mexican highlands: pine-oak forests, the global center of diversity of both genera
+forest       16    30   -109   -96   1400  3000       1  temperate pine oak
 
-# Gardens and streets where it doesn't freeze
+# ==== Central and South America
+# Southern Mexico to Panama, and the Caribbean
+forest        7    21   -100   -77      0  1500       1  yungas rainforest palm
+forest       17    23    -85   -60      0  1300       1  yungas rainforest palm pine
+# Amazon basin and the Guianas, and the Choco rainforest in Colombia
+forest      -12     8    -76   -48      0  1300       1  yungas rainforest palm
+forest        0     9    -80   -76      0  1300       1  yungas rainforest palm
+# Andean cloud forests on the eastern slopes. The southern part is known as Yungas.
+forest      -13    11    -80   -70   1300  3500       1  yungas cloudforest tree_fern
+forest      -28   -13    -69   -62    300  2600       1  yungas jacaranda cloudforest
+forest      -19   -14    -65   -59      0   700     0.7  yungas jacaranda
+# Cerrado savanna, Caatinga thorn forest, and dry Chaco
+forest      -21    -6    -59   -43      0  1500       1  savanna cerrado jacaranda
+forest      -14    -4    -43   -36      0   900       1  savanna caatinga cactus acacia
+forest      -30   -18    -65   -57      0   600     0.7  savanna chaco acacia cactus
+# Atlantic Forest remnants, and araucaria forest on the Brazilian Highlands
+forest      -25    -7    -48   -35      0  1400       1  yungas atlantic palm jacaranda
+forest      -30   -24    -54   -48    400  1500       1  araucaria pine temperate
+# Uruguay and the Pampas: plantations only
+forest      -39   -28    -63   -53      0   500     0.7  eucalyptus pine temperate
+# Chile: sclerophyll woodland in the center, followed by temperate rainforest, and southern beech down to Tierra del Fuego
+forest      -38   -31    -73   -70      0  1500       1  mediterranean pine eucalyptus
+forest      -40   -37    -73   -70    800  1900       1  araucaria southern_beech cold
+forest      -47   -38    -75   -71      0  1200       1  temperate southern_beech
+forest      -56   -46    -76   -66      0  9000       1  southern_beech cold
+
+# ==== Africa
+# Miombo: deciduous woodland from Angola to Mozambique
+forest      -17    -6     13    36      0  1900       2  miombo burkea
+forest      -17    -8     36    40      0  1000       2  miombo burkea
+forest      -21   -17     25    35      0  1700       1  miombo burkea
+# Kalahari, South African bushveld, and mopane woodland with baobabs in the Limpopo and Zambezi valleys
+forest      -25   -17     15    25      0  1600       1  savanna burkea acacia
+forest      -27   -21     25    32    400  1750       1  savanna burkea acacia
+forest      -25   -15     26    35      0   600       1  savanna baobab acacia
+# Coast from Durban to Beira, and plantations in Eswatini and the Drakensberg
+forest      -31   -18     30    36      0   300     0.7  yungas palm mangrove
+forest      -31   -24     29    32    800  1900       1  pine eucalyptus temperate
+# Cape region, including the Knysna forests
+forest      -35   -32     17    27      0  1300       1  mediterranean pine
+# South of the Sahara: Sahel thorn savanna, Sudanian woodland, and the forest-savanna mosaic
+forest       12    16    -17    38      0  1200       1  savanna acacia baobab
+forest        8    12    -16    37      0  1500       1  savanna burkea baobab
+forest        6     9     -8    30      0  1200       1  savanna burkea palm
+# Guinean coast from Sierra Leone to Cameroon, and the Congo basin
+forest        4     8    -13     2      0   900       1  yungas rainforest palm
+forest       -5     6      4    18      0  1000       1  yungas rainforest palm
+forest       -5     5     18    30      0  1300       1  yungas rainforest
+# East African savanna with umbrella acacias, and the coast of Kenya and Tanzania
+forest       -7     5     33    40      0  1800       1  savanna acacia baobab
+forest      -10     1     38    41      0   300     0.7  palm mangrove yungas
+# Highlands of Ethiopia, Kenya, Kilimanjaro and Lake Kivu: juniper and bamboo, and plantations of eucalyptus and pine
+forest        6    14     36    42   1800  3300       1  juniper eucalyptus mediterranean
+forest       -5     2     34    38   1800  3200       1  juniper bamboo mediterranean
+forest       -5     2     28    31   1500  3200       1  yungas bamboo cloudforest eucalyptus
+# Madagascar: rainforest on the windward side, and dry deciduous forest with baobabs on the leeward side
+forest      -25   -13     47    51      0  1600       1  yungas rainforest palm
+forest      -25   -13     43    47      0  1000       1  savanna baobab
+
+# ==== Asia
+# Southern Siberia, Mongolia, and the wild apple and spruce forests of the Tian Shan
+forest       50    57     60    98      0   600       1  temperate birch scots_pine aspen
+forest       47    54     98   120      0  1700       1  cold larch birch scots_pine
+forest       41    45     75    88   1300  2900       1  cold spruce
+# Manchuria, the Amur basin, Korea and northern China
+forest       42    54    120   141      0  1200       1  cold scots_pine birch oak larch
+forest       34    42    106   130      0  1400       1  temperate oak pine
+# Japan: beech and fir in the north. Cedar, cypress, bamboo and cherry in the south
+forest       41    46    139   146      0  1400       1  cold fir spruce birch
+forest       36    41    138   142      0  1500       1  temperate beech oak cedar maple
+forest       31    36    129   140      0  1300       1  temperate cedar cypress bamboo cherry oak
+# Southern China: pine, bamboo and evergreen oak, followed by the mountains of the south-west
+forest       24    34    106   122      0  1500       1  temperate pine bamboo oak
+forest       24    33     98   106   1200  3000       1  temperate pine oak
+# Himalaya by elevation: sal and pine, followed by oak. The fir belt above is covered by the subalpine zones.
+forest       27    34     73    89    700  2100       1  temperate pine oak
+forest       27    34     73    92   1900  2900       1  oak cedar temperate
+# Indian peninsula: monsoon forests of teak and sal, and acacia thorn forest in the west
+forest       15    25     76    88      0  1300       1  savanna monsoon teak bamboo
+forest       21    28     69    77      0   900       1  savanna acacia
+forest       10    15     76    80      0  1000       1  savanna monsoon teak acacia
+# Western Ghats, Sri Lanka, and Assam with Bangladesh: high precipitation
+forest        8    20     73    77      0  1800       1  yungas rainforest palm teak
+forest        6    10     79    82      0  1800       1  yungas rainforest palm
+forest       22    28     89    97      0  1800       1  yungas monsoon bamboo palm
+# Myanmar, Thailand, Laos and Vietnam
+forest       11    24     94   109      0  1600       1  yungas monsoon teak bamboo dipterocarp
+# Malaysia, Sumatra, Java, Borneo, Sulawesi, New Guinea and the Philippines, with coastal mangroves
+forest       -9     8     95   120      0  1800       1  yungas rainforest dipterocarp palm
+forest      -10     3    119   153      0  2600       1  yungas rainforest palm
+forest        6    19    118   127      0  1800       1  yungas rainforest dipterocarp palm
+forest      -11    20     94   153      0    20     0.7  mangrove palm
+# Lesser Sunda Islands, from Bali to Timor: dry forest
+forest      -11    -8    115   128      0  1000       1  savanna acacia palm
+
+# ==== Australia and the Pacific
+# Northern Australia: eucalyptus savanna. Tropical and subtropical rainforest on the east coast
+forest      -19   -10    122   143      0   700       1  eucalyptus savanna
+forest      -20   -11    143   147      0  1300       1  yungas rainforest palm tree_fern
+forest      -33   -20    146   154      0  1200       1  eucalyptus yungas
+# Arid interior: acacia shrubland
+forest      -30   -20    118   146      0   800     0.7  acacia savanna
+# South-eastern Australia with tall eucalyptus forest, Tasmania, the Adelaide Hills, and the south-west around Perth
+forest      -39   -32    143   152      0  1700       1  eucalyptus tree_fern temperate
+forest      -44   -40    144   149      0  1200       1  eucalyptus southern_beech temperate
+forest      -38   -33    135   143      0   900       1  eucalyptus mediterranean
+forest      -36   -30    114   124      0   700       1  eucalyptus mediterranean
+# New Zealand: native forest with tree ferns and southern beech, and pine plantations
+forest      -42   -34    172   179      0  1000       1  tree_fern pine temperate
+forest      -47   -40    166   174      0  1200       1  southern_beech pine temperate
+# Hawaii, and other Pacific islands
+forest       18    23   -161  -154      0  2000       1  yungas rainforest palm
+forest      -23   -13    163   180      0  1200       1  yungas rainforest palm
+forest      -23   -13   -180  -148      0  1200       1  yungas rainforest palm
+
+# ==== Urban vegetation
+# Frost-free areas
 town        -24    24   -180   180      0  2700       1  gardens
 town         24    35   -180   180      0  1500       1  gardens
 town        -35   -24   -180   180      0  1500       1  gardens
 town         35  42.5    -10    36      0   200     0.6  gardens
 town         35    39   -124  -117      0   200     0.6  gardens
-town         35    63   -180   180      0  1400     0.5  temperate
-town        -55   -35   -180   180      0  1400     0.5  temperate
+# Palms: tropics, oases, and the Mediterranean coast
+town        -24    34   -180   180      0  1000       1  palm
+town         34  43.8    -10    36      0   200     0.6  palm olive
+# Mediterranean: pine, cypress and plane tree
+town         30    44    -19    37      0  1000     0.5  mediterranean pine cypress plane_tree olive
+# Remaining areas: native species, and common street trees
+town         42    60    -11    45      0  1000     0.5  temperate oak maple chestnut plane_tree birch
+town         35    50   -125   -60      0  1400     0.5  temperate oak maple
+town         32    46    104   146      0  1200     0.5  temperate ginkgo cherry maple plane_tree
+town         35    63   -180   180      0  1400     0.3  temperate
+town        -55   -35   -180   180      0  1400     0.5  temperate poplar
+town         57    72   -180   180      0  1000     0.5  cold birch spruce
+# Species introduced worldwide: eucalyptus in Africa, India and the Andes, and native in Australia
+town        -36    15     10    50      0  2800     0.5  eucalyptus acacia
+town          8    30     70    90      0  1500     0.5  eucalyptus teak
+town        -35    10    -80   -64   1500  3900     0.7  eucalyptus
+town        -44   -11    113   154      0  1200       1  eucalyptus
