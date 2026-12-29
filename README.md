@@ -22,7 +22,7 @@ Global terrain, celestial data, ground materials and 3D models for [fsim](https:
 | `earth/timezones.txt`    | manual, from `zone.tab`    | IANA time zone database, public domain                              |
 | `sky/stars.bin`          | `odin run tools/stars`     | Yale Bright Star Catalogue, 5th edition                             |
 | `sky/moon.jpg`           | downloaded                 | NASA's CGI Moon Kit                                                 |
-| `packs/default.pack`     | materials: `fsim terrain materials`, models: asset pack panel (F7) | CC0, attribution is stored per entry in the pack |
+| `packs/default.pack`     | materials: `fsim terrain materials`, shrubs and herbs: `fsim terrain plants`, roof equipment: `fsim terrain props`, other models: asset pack panel (F7) | CC0, attribution is stored per entry in the pack |
 
 Models are added and edited in the asset pack panel (F7) of a development build, which also writes to this repository. The supported format is glTF, and source files can be stored in `models/`. Models with the tag `tree` are used in forests, and their remaining tags are matched against the zones in `earth/plants.txt`. `burkea_africana_01` is scaled by a factor of 2 relative to its source.
 

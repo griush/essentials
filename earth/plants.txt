@@ -1,7 +1,10 @@
 # Vegetation zones. Each line defines an area and the tags of the species that occur there: a model is eligible if it has at least one of them. Model
 # tags are defined in their pack. Overlapping zones are additive, so a species with a total weight of 2 is twice as frequent as one with 1.
 #
-# ground: "forest", or "town" for urban vegetation. Forests without an eligible species use all tree models, and towns none.
+# ground: "forest", "town" for urban vegetation, "shrubs", "grass" (including wetland and moss) or "bare". There are three layers of models, with the
+# tags tree, shrub and herb. Trees only grow in forests and towns. Forests without an eligible species use all tree models, and the other cases none.
+# weight: for trees, relative to the other zones. For shrubs and herbs, the fraction of the candidate positions with a plant of this zone, which the
+# eligible models share. The spacing of the positions is 2.4 m for shrubs, and 0.8 m for herbs.
 # south, north, west and east are in degrees, and low and high in meters MSL. Zones blend over 1 degree and 200 m.
 # At most 24 zones can overlap at any location.
 #
@@ -10,8 +13,10 @@
 #   redwood oak cork_oak beech birch maple aspen chestnut plane_tree poplar olive laurel
 #   palm acacia baobab burkea teak dipterocarp bamboo mangrove eucalyptus araucaria southern_beech tree_fern jacaranda cactus joshua_tree
 #   ginkgo cherry. Preferred, as it restricts the model to its natural distribution.
+#   Shrubs and herbs: searsia aspalathus othonna dandelion fern nettle grass anthurium.
+# - Community, for unidentified species: undergrowth ruderal.
 # - Forest type, for species characteristic of it: rainforest cloudforest monsoon atlantic (Brazilian Atlantic Forest) cerrado caatinga chaco.
-# - Biome: mediterranean temperate cold yungas savanna miombo gardens. For models that also substitute species without a model. Once the species of a
+# - Biome: mediterranean temperate cold yungas savanna miombo gardens fynbos karoo. For models that also substitute species without a model. Once the species of a
 #   region are available, the tag should be removed from its zones.
 #
 # ground  south north   west  east    low  high  weight  tags
@@ -227,3 +232,60 @@ town        -36    15     10    50      0  2800     0.5  eucalyptus acacia
 town          8    30     70    90      0  1500     0.5  eucalyptus teak
 town        -35    10    -80   -64   1500  3900     0.7  eucalyptus
 town        -44   -11    113   154      0  1200       1  eucalyptus
+
+# ==== Shrubs. Zones marked as substitutes have no model of a native species, and use one of similar growth.
+# South Africa: fynbos on the Cape, the Karoo inland, and Searsia throughout southern and eastern Africa
+shrubs    -35.5 -31.5     17    27      0  2000     0.5  fynbos
+shrubs    -33.5   -26     15    26      0  2000    0.25  karoo
+grass     -33.5   -26     15    26      0  2000    0.027  karoo
+bare      -33.5   -26     15    26      0  2000    0.014  karoo
+shrubs      -30    12     12    45      0  2500     0.2  searsia
+grass       -30    12     12    45      0  2500    0.009  searsia
+# Mediterranean maquis. Substitutes: Searsia for mastic, of the same family, and Aspalathus for brooms, likewise.
+shrubs       30  44.5    -10    40      0  1500    0.45  searsia aspalathus
+grass        30  44.5    -10    40      0  1500    0.009  searsia aspalathus
+bare         30  44.5    -10    40      0  1500    0.009  searsia aspalathus
+# Coast of the Canary Islands and Madeira. Substitute: Othonna for Schizogyne, of the same family, and for the succulent spurges.
+shrubs       27    34    -19   -13      0   700    0.35  othonna
+grass        27    34    -19   -13      0   700    0.036  othonna
+bare         27    34    -19   -13      0   700    0.018  othonna
+# Broom on the higher slopes of the islands, and heath and broom in temperate Europe and its mountains. Substitute: Aspalathus.
+shrubs       27    34    -19   -13    500  2400     0.3  aspalathus
+grass        27    34    -19   -13    500  2400    0.013  aspalathus
+shrubs       43    62    -11    35      0  1200     0.3  aspalathus undergrowth
+shrubs       38    48    -10    30   1300  2500     0.3  aspalathus
+grass        38    48    -10    30   1300  2300    0.005  aspalathus
+# Chaparral, sagebrush and desert scrub of North America. Substitutes: Searsia for sumac, of the same family, and Aspalathus for sagebrush.
+shrubs       30    48   -125  -103      0  2600     0.3  searsia aspalathus
+grass        30    48   -125  -103      0  2600    0.013  aspalathus
+bare         30    48   -125  -103      0  2600    0.009  aspalathus
+# Steppes of Asia, and the dry regions of South America and Australia. Substitutes: Aspalathus and Searsia.
+shrubs       30    50     40   120      0  3000     0.2  aspalathus
+shrubs      -50   -18    -76   -57      0  3000     0.3  searsia aspalathus
+shrubs      -39   -18    113   154      0  1500     0.3  searsia aspalathus
+# Humid tropics
+shrubs      -20    20   -180   180      0  2000     0.3  undergrowth
+# Forest understorey
+forest       25    62   -180   180      0  1700    0.036  undergrowth
+forest      -48    25   -180   180      0  1700    0.036  undergrowth
+
+# ==== Herbs
+# Dandelions are cosmopolitan in temperate and subtropical climates
+grass        25    68   -180   180      0  2600     0.1  dandelion
+grass       -55   -25   -180   180      0  1800     0.1  dandelion
+town         25    65   -180   180      0  1500    0.03  dandelion ruderal
+grass        25    62   -180   180      0  1800    0.03  ruderal
+shrubs       25    62   -180   180      0  1800    0.02  ruderal
+# Grass tussocks
+grass       -55    70   -180   180      0  3000    0.12  grass
+shrubs      -55    70   -180   180      0  3000    0.08  grass
+bare         25    70   -180   180      0  2500    0.01  grass
+# Nettle, on nitrogen-rich soils
+forest       35    65   -180   180      0  1800    0.02  nettle
+# Ferns: temperate and tropical forests, and the cloud belt of the Canary Islands and Madeira
+forest       40    65   -180   180      0  1900    0.12  fern
+forest       27    34    -19   -13    400  1300    0.15  fern
+forest      -25    25   -180   180      0  2500    0.12  fern
+forest      -48   -32   -180   180      0  1300    0.12  fern
+# Anthurium: only the rainforests of the Neotropics
+forest      -25    22   -110   -35      0  1500    0.06  anthurium
