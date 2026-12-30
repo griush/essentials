@@ -8,6 +8,6 @@ earth/timezones.txt          2026-12-25     12347 cc89eb38b22c8288c0f774053720c4
 earth/world.terrain          2026-12-25   7044761 416a9384c0eec3bf3dff96b1644f576be50c1b19206a6ecc861ab8c34eeeefae Global terrain
 earth/world_colors.bin       2026-12-25   3172463 99f82fbcab4c7fdac0a34bc9a23e02e688c3a737334f6261d6a485a2f10e519b Global surface albedo
 earth/world_lights.bin       2026-12-26   3462390 47c0d7af3923298cf3a671de190acc75eef6a0d88853101ce3b72cd17bcd3212 Global night lights
-packs/default.pack           2026-12-29  90199617 e09048a24a99220c951c49139d74ecb54e9b69fd446344c28373b68e794ded87 Materials and models
+packs/default.pack           2026-12-30 103577728 ad4541204f2af9fa96f59da9723fb36758ebbf152cf872dbfd8771aa0ff7091e Materials and models
 sky/moon.jpg                 2026-12-25    166919 55cd38f6944d9fd581b775c2453d8218225f1185601e28c0bac1024617fda569 Lunar albedo map
 sky/stars.bin                2026-12-25    254688 da7296f1d445bba5c3b0623a8a4ed90364f1bbef99a2e2ab8230a8eadddc9c1b Star catalogue
