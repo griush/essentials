@@ -3,7 +3,6 @@
 # path  last update  bytes  SHA-256  name
 devices/logitech_x52_pro.ini 2026-12-30       770 e1d717204d6cd40311b34d2de4e9977bb633552a85c2d39a460f41c8713ea18e Logitech X52 Pro
 devices/sony_gamepad.ini     2026-12-30      1575 c21da11a3119d05a123e62f23e9bc0e6ac272551f8118e6a9237993642b9addf Sony gamepad
-earth/airports.txt           2026-12-25   1731785 e0dcf53b523199441c61571beb62cdc9af7b7c30f8ddee1ca30083d830d5ceec Airport database
 earth/plants.txt             2026-12-29     21826 9f4f6bb8d342a96eb9015a8efab17b2db145cbba83f8a9fdbaff0cd309e81c53 Vegetation zones
 earth/timezones.txt          2026-12-25     12347 cc89eb38b22c8288c0f774053720c4e80151626616f7927faa3e3b7dc1e1568d Time zones
 earth/world.terrain          2026-12-25   7044761 416a9384c0eec3bf3dff96b1644f576be50c1b19206a6ecc861ab8c34eeeefae Global terrain

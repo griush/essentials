@@ -7,7 +7,7 @@ Input device profiles, global terrain, celestial data, ground materials and 3D m
 | Directory | Contents                                                   |
 | --------- | ---------------------------------------------------------- |
 | `devices` | default bindings of joysticks and gamepads, one file each  |
-| `earth`   | global terrain, airport database and vegetation zones      |
+| `earth`   | global terrain, vegetation zones and time zones            |
 | `sky`     | star catalogue and lunar map                               |
 | `packs`   | 3D models and materials in the runtime format              |
 | `models`  | source files of the 3D models. Not tracked by git (176 MB) |
@@ -19,7 +19,6 @@ Input device profiles, global terrain, celestial data, ground materials and 3D m
 | `earth/world.terrain`    | `truenorth terrain world`       | NOAA ETOPO 2022 and Natural Earth, public domain                    |
 | `earth/world_colors.bin` | `truenorth terrain world`       | NASA's Blue Marble                                                  |
 | `earth/world_lights.bin` | `truenorth terrain lights`      | NASA's Black Marble 2016                                            |
-| `earth/airports.txt`     | `truenorth terrain airports`    | OurAirports, public domain                                          |
 | `earth/timezones.txt`    | manual, from `zone.tab`    | IANA time zone database, public domain                              |
 | `sky/stars.bin`          | `odin run tools/stars`     | Yale Bright Star Catalogue, 5th edition                             |
 | `sky/moon.jpg`           | downloaded                 | NASA's CGI Moon Kit                                                 |
